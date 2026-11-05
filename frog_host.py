@@ -9,7 +9,7 @@ from utilities import normalise_filename
 import json
 from frog_host_pages import get_index_css, get_lesson_html
 from configuration import LastCompletedLesson, save_progress
-from flask import Flask, request, render_template, send_from_directory, send_file
+from flask import Flask, request, render_template, send_from_directory, send_file, abort
 from frog_web_core import get_unit_info, get_topic_info, create_draft_unit, create_unit_from_yaml_string
 from concurrent.futures import Executor, ThreadPoolExecutor
 import uuid
@@ -76,26 +76,18 @@ def courses(unit_code):
 @app.route("/courses/<unit_code>/<topic>/")
 def topics(unit_code, topic):
     directory = webroot / unit_code / topic
-
-    files = [
-        item.name
-        for item in directory.iterdir()
-    ]
-
-    relative = directory.relative_to(webroot)
-
-    return send_file(directory/"index.html")
+    ret = directory / "index.html"
+    if not ret.is_file():
+        abort(404)
+    return send_file(ret)
 
 @app.route("/courses/<unit_code>/<topic>/<file>")
 def topic_index(unit_code, topic,file):
     directory = webroot / unit_code / topic
 
-    files = [
-        item.name
-        for item in directory.iterdir()
-    ]
-
-    relative = directory.relative_to(webroot)
+    ret = directory / file
+    if not ret.is_file():
+        abort(404)
 
     return send_file(directory/file)
 

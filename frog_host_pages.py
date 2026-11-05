@@ -365,7 +365,7 @@ def get_index_head(title):
 </head>
 <header class="site-header">
     <a href="/" class="site-logo">
-        <img src="/web/static/images/tutor_frog.png" alt="Tutor Frog">
+        <img src="/web/static/images/tutor_frog.gif" alt="Tutor Frog">
     </a>
 
     <nav class="site-nav">
