@@ -35,6 +35,7 @@ def generate_streaming(prompt, print_output=True) :
                     "content": prompt,
                 }
             ],
+            "thinking_budget_tokens": 0,
             "stream": True
         }
         headers = {'Authorization': 'Bearer {}'.format(config.openapi_api_key),
@@ -52,6 +53,7 @@ def generate_streaming(prompt, print_output=True) :
                 }
             ],
             "api_key": config.openapi_api_key,
+            "thinking_budget_tokens": 0,
             "stream": True
         }
         headers = {'Content-Type': 'application/json',
@@ -126,6 +128,7 @@ def generate_line_by_line(prompt, print_output=True) :
             "frequency_penalty": 0,
             "presence_penalty": 0,
             "max_tokens": 1024,
+            "thinking_budget_tokens": 0,
             "stream": False
         }
         headers = {'Authorization': 'Bearer {}'.format(config.openapi_api_key)}
@@ -140,6 +143,7 @@ def generate_line_by_line(prompt, print_output=True) :
                 }
             ],
             "api_key": config.openapi_api_key,
+            "thinking_budget_tokens": 0,
             "stream": False
         }
 
@@ -209,6 +213,7 @@ def generate_toschema(prompt, schema):
                 "content": prompt,
             }
         ],
+        "thinking_budget_tokens": 0,
         "stream": False,
         "response_format": {
             "type": "json_schema",
